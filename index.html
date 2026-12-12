@@ -285,13 +285,22 @@
     }
     .cert-card:hover { transform: translateY(-4px); border-color: var(--border-glow); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4); }
     .cert-thumb-wrap {
-      position: relative; height: 185px; background: #f8fafc; overflow: hidden; cursor: pointer;
-      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      padding: 8px;
+      position: relative; height: 185px; background: linear-gradient(145deg, #0f172a, #172542);
+      overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
     }
     .cert-thumb {
       max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
-      border-radius: 6px; transition: transform 0.28s ease;
+      border-radius: 6px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); transition: transform 0.28s ease;
+    }
+    .cert-summary-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(34, 211, 238, 0.14));
+      flex-direction: column; gap: 6px; text-align: center; cursor: default; padding: 16px;
+    }
+    .cert-summary-count {
+      font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; line-height: 1;
+      background: linear-gradient(90deg, #818cf8, #22d3ee);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .cert-card:hover .cert-thumb { transform: scale(1.03); }
     .cert-zoom-badge {
@@ -578,7 +587,7 @@
 
   <footer>
     <div class="container">
-      © 2026 <strong>Ahmed Awan</strong> · Built &amp; deployed on GitHub Pages (`AhmedAI-Engineer.github.io`)
+      © 2026 <strong>Ahmed Awan</strong> · Built &amp; deployed on GitHub Pages (<code>AhmedAI-Engineer.github.io</code>)
     </div>
   </footer>
 
@@ -1019,16 +1028,20 @@
       var extraCard = document.createElement('article');
       extraCard.className = 'cert-card';
       extraCard.innerHTML =
-        '<div class="cert-body" style="padding-top:18px;">' +
-          '<div class="exp-date" style="margin-bottom:2px;">7 Verified Coursera Courses</div>' +
-          '<div class="cert-title" style="margin-bottom:8px;">IBM &amp; Google Specialization Modules</div>' +
-          '<ul class="proj-bullets" style="margin-bottom:0;font-size:0.79rem;gap:5px;">' +
-            EXTRA_CERTS.map(function (ec) {
-              return '<li>' + ec.name + ' (<a href="https://www.coursera.org/account/accomplishments/verify/' + ec.id + '" target="_blank" rel="noopener" style="color:var(--cyan);">' + ec.id + '</a>)</li>';
-            }).join('') +
-          '</ul>' +
+        '<div class="cert-thumb-wrap cert-summary-banner">' +
+          '<div class="cert-summary-count">7+</div>' +
+          '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:0.95rem;">Verified Coursera Modules</div>' +
+          '<div style="font-size:0.75rem;color:var(--muted);">IBM Data Analyst &amp; Google Data Analytics</div>' +
         '</div>' +
-        '<div class="cert-actions" style="padding-top:12px;">' +
+        '<div class="cert-body">' +
+          '<div class="cert-title">Specialization Coursework</div>' +
+          '<div class="cert-meta" style="line-height:1.55;">' +
+            EXTRA_CERTS.map(function (ec) {
+              return '• ' + ec.name.replace(' (IBM)', '') + ' (<a href="https://www.coursera.org/account/accomplishments/verify/' + ec.id + '" target="_blank" rel="noopener" style="color:var(--cyan);">' + ec.id + '</a>)';
+            }).join('<br />') +
+          '</div>' +
+        '</div>' +
+        '<div class="cert-actions">' +
           '<a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener">🔗 All 11 Credentials on LinkedIn</a>' +
         '</div>';
       certsGrid.appendChild(extraCard);
