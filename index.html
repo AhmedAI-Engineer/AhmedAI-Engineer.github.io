@@ -274,6 +274,38 @@
       white-space: pre-wrap; margin: 10px 0 16px;
     }
 
+    /* Certificates Credibility Gallery */
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px;
+    }
+    .cert-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .cert-card:hover { transform: translateY(-4px); border-color: var(--border-glow); }
+    .cert-thumb-wrap {
+      position: relative; aspect-ratio: 16 / 11; background: #020617; overflow: hidden; cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .cert-thumb {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;
+    }
+    .cert-card:hover .cert-thumb { transform: scale(1.03); }
+    .cert-zoom-badge {
+      position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; background: rgba(5, 8, 20, 0.85);
+      border: 1px solid var(--border-glow); color: var(--cyan);
+    }
+    .cert-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cert-title { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; }
+    .cert-meta { font-size: 0.8rem; color: var(--muted); }
+    .cert-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px 16px; }
+    .lightbox-img {
+      width: 100%; max-height: 74vh; object-fit: contain; border-radius: 12px;
+      background: #020617; border: 1px solid var(--border);
+    }
+
     /* Scroll reveal */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -285,7 +317,7 @@
 
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; padding-top: 44px; }
-      .projects-grid, .exp-grid { grid-template-columns: 1fr; }
+      .projects-grid, .exp-grid, .certs-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
@@ -415,6 +447,9 @@
           <p class="exp-body">
             Engineered the <strong>Smart Face Attendance System</strong> (OpenCV, DeepFace, Streamlit) with live webcam enrollment, 320×240 frame verification, deduplicated CSV export, and real-time MediaPipe hand-tracking utilities.
           </p>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-sm view-usti-cert">📄 View Internship Letter</button>
+          </div>
         </article>
         <article class="exp-card">
           <div class="exp-date">Nov 2021 – Dec 2022 · Remote</div>
@@ -489,13 +524,14 @@
       </div>
     </section>
 
-    <!-- Education & Certifications -->
+    <!-- Education & Verified Certifications -->
     <section class="block reveal" id="credentials">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">Academic &amp; Verified</div>
-          <h2 class="sec-title">Education &amp; Certifications</h2>
+          <div class="sec-eyebrow">Academic &amp; Verified Credibility</div>
+          <h2 class="sec-title">Education, Experience Letters &amp; Certifications</h2>
         </div>
+        <a class="btn btn-sm" href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener">🔗 All Certifications on LinkedIn</a>
       </div>
       <div class="projects-grid">
         <div class="cred-card">
@@ -507,16 +543,18 @@
           </p>
         </div>
         <div class="cred-card">
-          <div class="exp-date">Verified Credentials</div>
-          <div class="exp-role">Industry Certifications</div>
+          <div class="exp-date">Official Verification</div>
+          <div class="exp-role">Verified Credentials Summary</div>
           <ul class="proj-bullets" style="margin-top:8px;margin-bottom:0;">
-            <li><strong>Microsoft Certified:</strong> Azure AI Fundamentals</li>
-            <li><strong>NAVTTC AI &amp; Machine Learning:</strong> KICS, UET Lahore</li>
-            <li><strong>IBM Data Analyst Professional Certificate</strong></li>
-            <li><strong>Google Data Analytics Professional Certificate</strong></li>
+            <li><strong>Microsoft Certified:</strong> Azure AI Fundamentals (<a href="https://learn.microsoft.com/en-gb/users/ahmedawan-3823/credentials/certification/azure-ai-fundamentals" target="_blank" rel="noopener" style="color:var(--cyan);">Verify</a>)</li>
+            <li><strong>NAVTTC AI &amp; Machine Learning:</strong> KICS, UET Lahore (Mar–Jun 2025)</li>
+            <li><strong>USTI Internship Certificate:</strong> Ref <code>USTI/Intern/0924/0007</code></li>
+            <li><strong>IBM Data Analyst &amp; Google Data Analytics:</strong> Coursera Verified</li>
           </ul>
         </div>
       </div>
+
+      <div class="certs-grid" id="certsGrid"></div>
     </section>
 
     <!-- Contact -->
@@ -558,6 +596,24 @@
       </div>
       <pre class="sample-pre" id="modalSamplePre"></pre>
       <div style="display:flex;gap:10px;flex-wrap:wrap;" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="modal-backdrop" id="certModal">
+    <div class="modal" style="max-width:900px;">
+      <div class="modal-head">
+        <div>
+          <div class="sec-eyebrow" style="margin-bottom:2px;">Verified Credential</div>
+          <h3 id="certModalTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;"></h3>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeCertModalBtn">✕ Close</button>
+      </div>
+      <img id="certModalImg" class="lightbox-img" src="" alt="Certificate Preview" />
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;">
+        <span id="certModalMeta" style="font-size:0.84rem;color:var(--muted);"></span>
+        <div id="certModalActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
     </div>
   </div>
 
@@ -851,6 +907,106 @@
           b.textContent = '✓ ahmedawanbbit@gmail.com';
           setTimeout(function () { b.textContent = '✉ Copy Email'; }, 1800);
         });
+      });
+
+      // Verified Certificates Gallery
+      var CERTS = [
+        {
+          id: 'azure-ai',
+          title: 'Microsoft Certified: Azure AI Fundamentals',
+          issuer: 'Microsoft · Issued Aug 2025',
+          img: './assets/certs/microsoft-azure-ai.jpg',
+          verifyUrl: 'https://learn.microsoft.com/en-gb/users/ahmedawan-3823/credentials/certification/azure-ai-fundamentals',
+          verifyLabel: '✓ Verify on Microsoft Learn'
+        },
+        {
+          id: 'kics-navttc',
+          title: 'AI (Machine Learning, Deep Learning & Communication)',
+          issuer: 'KICS, UET Lahore (NAVTTC) · Mar–Jun 2025',
+          img: './assets/certs/kics-navttc.jpg',
+          verifyUrl: 'https://www.linkedin.com/in/ahmedawan08/details/certifications/',
+          verifyLabel: '🔗 View on LinkedIn'
+        },
+        {
+          id: 'usti-intern',
+          title: 'AI & ML Engineer Internship Certificate',
+          issuer: 'United Software & Technologies Intl. · Ref USTI/Intern/0924/0007',
+          img: './assets/certs/usti-internship.jpg',
+          verifyUrl: 'https://www.linkedin.com/in/ahmedawan08/details/experience/',
+          verifyLabel: '🔗 Experience on LinkedIn'
+        },
+        {
+          id: 'ibm-analyst',
+          title: 'IBM Data Analyst Professional Certificate',
+          issuer: 'IBM (9 Courses) · Issued Jan 25, 2025',
+          img: './assets/certs/ibm-data-analyst.jpg',
+          verifyUrl: 'https://coursera.org/verify/professional-cert/IESFUAX9IKE3',
+          verifyLabel: '✓ Verify on Coursera'
+        },
+        {
+          id: 'google-analytics',
+          title: 'Google Data Analytics Professional Certificate',
+          issuer: 'Google (8 Courses) · Issued Jan 21, 2025',
+          img: './assets/certs/google-data-analytics.jpg',
+          verifyUrl: 'https://coursera.org/verify/professional-cert/WZORZZ8U3RER',
+          verifyLabel: '✓ Verify on Coursera'
+        }
+      ];
+
+      var certsGrid = document.getElementById('certsGrid');
+      var certModal = document.getElementById('certModal');
+      var certModalTitle = document.getElementById('certModalTitle');
+      var certModalImg = document.getElementById('certModalImg');
+      var certModalMeta = document.getElementById('certModalMeta');
+      var certModalActions = document.getElementById('certModalActions');
+
+      function openCertModal(cert) {
+        certModalTitle.textContent = cert.title;
+        certModalImg.src = cert.img;
+        certModalImg.alt = cert.title;
+        certModalMeta.textContent = cert.issuer;
+        certModalActions.innerHTML = '';
+        if (cert.verifyUrl) {
+          var a = document.createElement('a');
+          a.className = 'btn btn-primary btn-sm';
+          a.href = cert.verifyUrl;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = cert.verifyLabel;
+          certModalActions.appendChild(a);
+        }
+        certModal.classList.add('open');
+      }
+
+      CERTS.forEach(function (c) {
+        var card = document.createElement('article');
+        card.className = 'cert-card';
+        card.innerHTML =
+          '<div class="cert-thumb-wrap">' +
+            '<img class="cert-thumb" src="' + c.img + '" alt="' + c.title + '" loading="lazy" />' +
+            '<span class="cert-zoom-badge">🔍 View</span>' +
+          '</div>' +
+          '<div class="cert-body">' +
+            '<div class="cert-title">' + c.title + '</div>' +
+            '<div class="cert-meta">' + c.issuer + '</div>' +
+          '</div>' +
+          '<div class="cert-actions">' +
+            '<button type="button" class="btn btn-sm zoom-cert-btn">🔍 Preview</button>' +
+            '<a class="btn btn-primary btn-sm" href="' + c.verifyUrl + '" target="_blank" rel="noopener">' + c.verifyLabel + '</a>' +
+          '</div>';
+        card.querySelector('.cert-thumb-wrap').addEventListener('click', function () { openCertModal(c); });
+        card.querySelector('.zoom-cert-btn').addEventListener('click', function () { openCertModal(c); });
+        certsGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('.view-usti-cert').forEach(function (btn) {
+        btn.addEventListener('click', function () { openCertModal(CERTS[2]); });
+      });
+      document.getElementById('closeCertModalBtn').addEventListener('click', function () {
+        certModal.classList.remove('open');
+      });
+      certModal.addEventListener('click', function (e) {
+        if (e.target === certModal) certModal.classList.remove('open');
       });
 
       // Scroll reveal observer
