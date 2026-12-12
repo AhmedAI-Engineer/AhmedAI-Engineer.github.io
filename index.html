@@ -1005,6 +1005,33 @@
       document.querySelectorAll('.view-usti-cert').forEach(function (btn) {
         btn.addEventListener('click', function () { openCertModal(CERTS[2]); });
       });
+
+      // 6th symmetrical card listing all 7 additional verified IBM & Google specialization courses from LinkedIn
+      var EXTRA_CERTS = [
+        { name: 'Python for Data Science & AI (IBM)', id: 'Q4HGQTPE668R' },
+        { name: 'Databases & SQL for Data Science (IBM)', id: 'JP9AFUNCN7VO' },
+        { name: 'Data Analysis with Python (IBM)', id: 'D3OOVGC50V96' },
+        { name: 'Data Visualization with Python (IBM)', id: 'Y98W3RVAJINX' },
+        { name: 'Python Project for Data Science (IBM)', id: 'JIT9U50PQKQ1' },
+        { name: 'IBM Data Analyst Capstone Project', id: '6Y1RMJ2DPO6V' },
+        { name: 'Google Data Analytics Capstone', id: '2S9LOMA2XMVS' }
+      ];
+      var extraCard = document.createElement('article');
+      extraCard.className = 'cert-card';
+      extraCard.innerHTML =
+        '<div class="cert-body" style="padding-top:18px;">' +
+          '<div class="exp-date" style="margin-bottom:2px;">7 Verified Coursera Courses</div>' +
+          '<div class="cert-title" style="margin-bottom:8px;">IBM &amp; Google Specialization Modules</div>' +
+          '<ul class="proj-bullets" style="margin-bottom:0;font-size:0.79rem;gap:5px;">' +
+            EXTRA_CERTS.map(function (ec) {
+              return '<li>' + ec.name + ' (<a href="https://www.coursera.org/account/accomplishments/verify/' + ec.id + '" target="_blank" rel="noopener" style="color:var(--cyan);">' + ec.id + '</a>)</li>';
+            }).join('') +
+          '</ul>' +
+        '</div>' +
+        '<div class="cert-actions" style="padding-top:12px;">' +
+          '<a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener">🔗 All 11 Credentials on LinkedIn</a>' +
+        '</div>';
+      certsGrid.appendChild(extraCard);
       document.getElementById('closeCertModalBtn').addEventListener('click', function () {
         certModal.classList.remove('open');
       });
