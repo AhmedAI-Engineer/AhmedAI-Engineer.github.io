@@ -1,1134 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmed Awan — AI/ML Engineer | Computer Vision &amp; Agentic AI Portfolio</title>
-  <meta name="description" content="Portfolio of Ahmed Awan — AI/ML Engineer specializing in Computer Vision, Deep Learning, and Agentic AI Systems. Live interactive demos, video walkthroughs, and open-source repositories." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #050814;
-      --bg-card: rgba(13, 19, 38, 0.78);
-      --bg-soft: rgba(24, 34, 64, 0.58);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --indigo: #6366f1;
-      --cyan: #22d3ee;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    code, pre { font-family: 'JetBrains Mono', monospace; }
-
-    /* Background Canvas & Ambient Orbs */
-    #heroCanvas {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    }
-    .ambient-glow {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 45% at 15% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 85% 20%, rgba(34, 211, 238, 0.14), transparent 55%),
-        radial-gradient(ellipse 50% 40% at 50% 90%, rgba(16, 185, 129, 0.10), transparent 60%);
-    }
-
-    .container { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
-
-    /* Sticky Navbar */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(18px);
-      background: rgba(5, 8, 20, 0.82);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 14px 0; flex-wrap: wrap;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.12rem;
-    }
-    .brand-avatar {
-      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--cyan); box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
-    }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-cta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 16px; border-radius: 11px; font-size: 0.85rem; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
-      cursor: pointer; transition: all 0.22s cubic-bezier(.16, 1, .3, 1);
-    }
-    .btn:hover { border-color: var(--border-glow); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--indigo), var(--cyan));
-      border-color: transparent; color: #050814; font-weight: 700;
-      box-shadow: 0 8px 28px rgba(34, 211, 238, 0.28);
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 9px; }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 42px;
-      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;
-    }
-    .open-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7; margin-bottom: 18px;
-    }
-    .open-pill .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald); animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.35rem, 5vw, 3.8rem);
-      line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 16px;
-    }
-    .grad-text {
-      background: linear-gradient(90deg, #818cf8, #22d3ee, #34d399);
-      background-size: 200% auto;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      animation: gradientFlow 6s linear infinite;
-    }
-    @keyframes gradientFlow { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
-    .hero-sub {
-      color: var(--muted); font-size: 1.05rem; max-width: 620px; margin-bottom: 24px;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-    .hero-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
-    .hero-links a:hover { color: var(--cyan); }
-
-    .hero-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 26px; backdrop-filter: blur(20px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      position: relative; overflow: hidden;
-    }
-    .hero-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--emerald));
-    }
-    .profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-    .profile-photo {
-      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
-      border: 2.5px solid var(--cyan);
-    }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-tile {
-      background: var(--bg-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; text-align: center;
-    }
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; color: var(--cyan);
-    }
-    .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Sections */
-    section.block { padding: 54px 0 18px; }
-    .sec-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap; margin-bottom: 26px;
-    }
-    .sec-eyebrow {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
-      color: var(--cyan); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px;
-    }
-    .sec-title {
-      font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem);
-      letter-spacing: -0.02em;
-    }
-
-    /* Filter Pills */
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
-      cursor: pointer; transition: all 0.2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      border-color: var(--cyan); color: var(--text); background: rgba(34, 211, 238, 0.14);
-    }
-
-    /* Project Cards */
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
-    }
-    .proj-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; backdrop-filter: blur(16px);
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.28s cubic-bezier(.16, 1, .3, 1), border-color 0.28s, box-shadow 0.28s;
-      position: relative; overflow: hidden;
-    }
-    .proj-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-glow);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-    }
-    .proj-card.hidden { display: none; }
-    .proj-top {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
-    }
-    .proj-domain {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe;
-    }
-    .proj-metric {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7;
-    }
-    .proj-title {
-      font-family: 'Space Grotesk', sans-serif; font-size: 1.28rem; font-weight: 700;
-      margin-bottom: 8px; display: flex; align-items: center; gap: 9px;
-    }
-    .proj-desc { color: var(--muted); font-size: 0.91rem; margin-bottom: 14px; }
-    .proj-bullets {
-      list-style: none; display: flex; flex-direction: column; gap: 6px;
-      margin-bottom: 16px; font-size: 0.85rem; color: #cbd5e1;
-    }
-    .proj-bullets li::before { content: '▹ '; color: var(--cyan); font-weight: 700; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-      padding: 3px 9px; border-radius: 7px;
-      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); color: #94a3b8;
-    }
-    .proj-actions {
-      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Experience & Credentials */
-    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .exp-card, .cred-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; backdrop-filter: blur(14px);
-    }
-    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--cyan); margin-bottom: 6px; }
-    .exp-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
-    .exp-org { font-size: 0.86rem; color: #c7d2fe; margin-bottom: 10px; }
-    .exp-body { font-size: 0.85rem; color: var(--muted); }
-
-    .skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-    .skill-col {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
-    }
-    .skill-col h3 { font-size: 0.86rem; color: var(--cyan); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .skill-col ul { list-style: none; font-size: 0.83rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px; }
-
-    /* Contact Card */
-    .contact-card {
-      margin: 48px 0 36px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.10));
-      border: 1px solid var(--border-glow); border-radius: 22px; padding: 34px; text-align: center;
-    }
-    .contact-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin-bottom: 10px; }
-    .contact-card p { color: var(--muted); max-width: 620px; margin: 0 auto 22px; }
-
-    /* Sample Data Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto;
-      background: #0b1224; border: 1px solid var(--border-glow);
-      border-radius: 20px; padding: 24px; box-shadow: 0 28px 80px rgba(0,0,0,0.65);
-    }
-    .modal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .sample-pre {
-      background: #050814; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; font-size: 0.8rem; color: #e2e8f0; overflow-x: auto;
-      white-space: pre-wrap; margin: 10px 0 16px;
-    }
-
-    /* Certificates Credibility Gallery */
-    .certs-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px;
-    }
-    .cert-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
-      justify-content: space-between; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .cert-card:hover { transform: translateY(-4px); border-color: var(--border-glow); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4); }
-    .cert-thumb-wrap {
-      position: relative; height: 185px; background: linear-gradient(145deg, #0f172a, #172542);
-      overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; padding: 12px;
-    }
-    .cert-thumb {
-      max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
-      border-radius: 6px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); transition: transform 0.28s ease;
-    }
-    .cert-summary-banner {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(34, 211, 238, 0.14));
-      flex-direction: column; gap: 6px; text-align: center; cursor: default; padding: 16px;
-    }
-    .cert-summary-count {
-      font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; line-height: 1;
-      background: linear-gradient(90deg, #818cf8, #22d3ee);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .cert-card:hover .cert-thumb { transform: scale(1.03); }
-    .cert-zoom-badge {
-      position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 600; background: rgba(5, 8, 20, 0.88);
-      border: 1px solid var(--border-glow); color: var(--cyan);
-    }
-    .cert-body { padding: 15px 16px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .cert-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.98rem; font-weight: 700; line-height: 1.35; }
-    .cert-meta { font-size: 0.78rem; color: var(--muted); }
-    .cert-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px 16px; }
-    .lightbox-img {
-      width: 100%; max-height: 76vh; object-fit: contain; border-radius: 12px;
-      background: #f8fafc; padding: 8px; border: 1px solid var(--border);
-    }
-
-    /* Scroll reveal */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    footer {
-      position: relative; z-index: 2; border-top: 1px solid var(--border);
-      padding: 24px 0 38px; text-align: center; color: var(--muted); font-size: 0.84rem;
-    }
-
-    @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; padding-top: 44px; }
-      .projects-grid, .exp-grid { grid-template-columns: 1fr; }
-      .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .nav-links { display: none; }
-      .skills-grid, .certs-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Ahmed Awan is an AI and machine learning engineer in Punjab, Pakistan. Explore six projects in computer vision, speech and agentic AI, with code, sample inputs and demos.">
+  <meta property="og:title" content="Ahmed Awan — AI / ML Engineer">
+  <meta property="og:description" content="Sign language recognition, browser-based image classification, AI agents and more.">
+  <title>Ahmed Awan — AI / ML Engineer</title>
+  <link rel="icon" href="assets/aa.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ahmed-awan.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+  <script defer src="vision.js"></script>
 </head>
-<body>
-  <canvas id="heroCanvas"></canvas>
-  <div class="ambient-glow"></div>
-
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="vision" viewBox="0 0 24 24"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4M6 12s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4Z"/><circle cx="12" cy="12" r="1.25"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.1 1h17.8A2.1 2.1 0 0 1 23 3.1v17.8a2.1 2.1 0 0 1-2.1 2.1H3.1A2.1 2.1 0 0 1 1 20.9V3.1A2.1 2.1 0 0 1 3.1 1Zm1.17 8.3v10.4H7.5V9.3zm1.62-5.18a1.88 1.88 0 1 0 .01 3.76 1.88 1.88 0 0 0-.01-3.76ZM9.6 9.3v10.4h3.24v-5.15c0-1.36.25-2.7 1.97-2.7 1.68 0 1.7 1.55 1.7 2.79v5.06h3.24v-5.72c0-2.82-.61-4.96-3.9-4.96-1.54 0-2.57.85-3 1.65h-.06V9.3z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.14c-3.2.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.11-.75.41-1.25.74-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18A11 11 0 0 1 12 6.26c.98 0 1.96.13 2.88.38 2.18-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.05.74.81 1.18 1.84 1.18 3.09 0 4.42-2.68 5.39-5.24 5.68.41.36.78 1.06.78 2.14v3.12c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img class="brand-avatar" src="./assets/profile.jpg" alt="Ahmed Awan" />
-        <span>Ahmed Awan</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#credentials">Credentials</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-sm" href="https://github.com/AhmedAI-Engineer" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/ahmedawan08" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="wrap navbar">
+      <a href="#top" class="brand" aria-label="Ahmed Awan home"><svg viewBox="0 0 60 38" aria-hidden="true"><path fill="currentColor" d="M0 36 19 2h9L9 36zm15 0L34 2h8l18 34H49L38 14l-3 5 8 17H32l-3-7-4 7z"/></svg>Ahmed Awan</a>
+      <nav id="navigation" aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a></nav>
+      <div class="top-actions"><a class="button talk" href="#contact">Let’s talk <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="menu" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="container" id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="open-pill"><span class="dot"></span> Open to AI/ML Engineer, Computer Vision &amp; Agentic AI Roles</div>
-        <h1>Building Production <span class="grad-text">Computer Vision &amp; Agentic AI</span> Systems</h1>
-        <p class="hero-sub">
-          Hi, I'm <strong>Ahmed Awan</strong> — AI/ML Engineer (BBIT AI, UET Lahore · FYP Grade A) with two industry internships.
-          I take models from dataset curation and training to FastAPI backends, TensorFlow.js browser inference, and live cloud deployments.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">🚀 Explore Live Projects &amp; Demos</a>
-          <a class="btn" href="https://wa.me/923706527423?text=Hi%20Ahmed%2C%20I%20saw%20your%20AI%2FML%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">💬 WhatsApp</a>
-          <a class="btn" href="https://www.upwork.com/freelancers/~011cfc785a9c8c0b62" target="_blank" rel="noopener">💼 Hire on Upwork</a>
-          <button type="button" class="btn" id="copyEmailHeroBtn">✉ Copy Email</button>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="availability"><span class="status"></span>Available for work</div>
+          <h1 id="name">Ahmed Awan<span>.</span></h1>
+          <p class="role">AI / ML Engineer</p>
+          <p class="pitch">I build computer vision and agentic AI systems, from sign language recognition to career coaching.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">View projects <svg class="icon " aria-hidden="true"><use href="#down"/></svg></a>
+            <div class="socials">
+              <a href="https://github.com/AhmedAI-Engineer" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub"><svg class="icon " aria-hidden="true"><use href="#github"/></svg></a>
+              <a href="https://www.linkedin.com/in/ahmedawan08" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn"><svg class="icon " aria-hidden="true"><use href="#linkedin"/></svg></a>
+            </div>
+          </div>
         </div>
-        <div class="hero-links">
-          <a href="https://github.com/AhmedAI-Engineer" target="_blank" rel="noopener">github.com/AhmedAI-Engineer</a>
-          <span>•</span>
-          <a href="https://www.linkedin.com/in/ahmedawan08" target="_blank" rel="noopener">linkedin.com/in/ahmedawan08</a>
-          <span>•</span>
-          <span>Punjab, Pakistan (On-site · Hybrid · Remote)</span>
+        <div class="portrait">
+          <img src="assets/ahmed-awan.webp" fetchpriority="high" width="1122" height="1402" alt="Ahmed Awan, AI and machine learning engineer">
+          <svg class="landmarks" viewBox="0 0 1122 1402" aria-hidden="true">
+            <path class="brackets" d="M253 284v-81h81m408 0h81v81m0 354v81h-81m-408 0h-81v-81"/>
+            <g id="mesh"></g>
+            <path class="scanline" d="M246 206h584"/>
+          </svg>
         </div>
+        <button class="vision" type="button" aria-pressed="false" aria-label="Vision mode" aria-describedby="explain" hidden><svg class="icon " aria-hidden="true"><use href="#vision"/></svg> Vision mode <span class="switch"></span></button>
+        <span class="sr" id="explain">Toggle an illustrated facial landmark overlay on the portrait. No camera is used.</span>
       </div>
-
-      <aside class="hero-card">
-        <div class="profile-top">
-          <img class="profile-photo" src="./assets/profile.jpg" alt="Ahmed Awan" />
-          <div>
-            <div style="font-family:'Space Grotesk',sans-serif;font-size:1.22rem;font-weight:700;">Ahmed Awan</div>
-            <div style="font-size:0.84rem;color:var(--cyan);">AI / Machine Learning Engineer</div>
-            <div style="font-size:0.78rem;color:var(--muted);">Azure AI Certified · UET Lahore</div>
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-tile">
-            <div class="stat-num" data-count="6">6</div>
-            <div class="stat-lbl">Flagship AI Systems</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-num" data-count="5">5</div>
-            <div class="stat-lbl">Live Web Apps</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-num">Grade A</div>
-            <div class="stat-lbl">UET Lahore FYP</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-num">89.5%</div>
-            <div class="stat-lbl">YOLOv8 Precision</div>
-          </div>
-        </div>
-      </aside>
+      <canvas class="field" aria-hidden="true"></canvas>
     </section>
 
-    <!-- Projects -->
-    <section class="block" id="projects">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">Live Apps · Video Demos · Shareable Test Data</div>
-          <h2 class="sec-title">Featured AI &amp; ML Projects</h2>
-        </div>
-        <div class="filter-bar">
-          <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
-          <button type="button" class="filter-btn" data-filter="cv">Computer Vision</button>
-          <button type="button" class="filter-btn" data-filter="agentic">Agentic AI &amp; LLM</button>
-          <button type="button" class="filter-btn" data-filter="medical">Medical Imaging</button>
-        </div>
+    <div class="technologies"><div class="wrap tech">
+      <span class="micro">Core stack</span>
+      <div class="wordmarks">
+        <span><svg viewBox="0 0 36 36" aria-hidden="true"><g id="snake"><path fill-rule="evenodd" d="M18 1C9 1 10 4 10 10h9v1H7c-8 0-8 15-1 15h3v-4c0-4 3-5 6-5h7c3 0 5-2 5-5V6c0-4-3-5-9-5Zm-4.5 3a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z"/></g><use href="#snake" transform="rotate(180 18 18)" opacity=".67"/></svg>Python</span>
+        <span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 10 17 1v34l-6-3.6V12l-10 5zM19 1l16 9v7l-10-5v5l6 3.5v7L25 24v7.5l-6 3.5z"/></svg>TensorFlow</span>
+        <span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1v6l-8 8a9.7 9.7 0 1 0 14 0l-1-1 3-3 1.1 1A14 14 0 1 1 7 12z"/><circle cx="23.5" cy="7.2" r="2.6"/></svg>PyTorch</span>
+        <span><svg viewBox="0 0 38 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.6"><path d="M15.5 16a7.1 7.1 0 1 1 7 0M16.2 25A7.1 7.1 0 1 1 10 21.5M32 22.6a7.1 7.1 0 1 1-7.5-1"/></g></svg>OpenCV</span>
+        <span><svg viewBox="0 0 36 36" aria-hidden="true"><path fill-rule="evenodd" d="M18 1a17 17 0 1 1 0 34 17 17 0 1 1 0-34Zm3 4L9 20h8l-2 11 13-16h-9z"/></svg>FastAPI</span>
+        <span><svg viewBox="0 0 45 36" aria-hidden="true"><path d="M2 16h6v5H2zm7 0h6v5H9zm7 0h6v5h-6zm7 0h6v5h-6zm7 0h6v5h-6zM9 10h6v5H9zm7 0h6v5h-6zm7 0h6v5h-6zM16 4h6v5h-6zM1 22h29q4 0 7-3-3-3-1-8 4 2 5 6l4 .5q-2 5-7 5-6 12-20 12C9 34 3 30 1 22Z"/></svg>Docker</span>
       </div>
+    </div></div>
 
-      <div class="projects-grid" id="projectsGrid"></div>
-    </section>
-
-    <!-- Experience -->
-    <section class="block reveal" id="experience">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">Industry &amp; Research</div>
-          <h2 class="sec-title">Experience</h2>
-        </div>
+    <section class="wrap section" id="projects">
+      <div class="section-head appear"><div><div class="label micro">01 / Portfolio</div><h2>Selected projects<span>.</span></h2></div>
+        <a class="text-link" href="https://github.com/AhmedAI-Engineer" target="_blank" rel="noopener noreferrer">All repositories <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <div class="exp-grid">
-        <article class="exp-card">
-          <div class="exp-date">Mar 2025 – Jun 2025 · On-site</div>
-          <div class="exp-role">AI/ML Engineer Intern</div>
-          <div class="exp-org">Al-Khwarizmi Institute of Computer Science (KICS), UET Lahore</div>
-          <p class="exp-body">
-            Owned end-to-end CV and NLP pipelines. Trained and shipped <strong>AI Plant Disease Doctor</strong> (YOLOv8: <strong>89.5% precision</strong>, <strong>77.4% mAP@50</strong>) across 5 classes and optimized TensorFlow, PyTorch, and OpenCV inference workflows.
-          </p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed="true" data-filter="all">All projects <span>6</span></button>
+        <button type="button" aria-pressed="false" data-filter="vision">Computer vision</button>
+        <button type="button" aria-pressed="false" data-filter="agent">Agentic AI</button>
+        <button type="button" aria-pressed="false" data-filter="medical">Medical imaging</button>
+      </div>
+      <div class="sr" role="status" id="results"></div>
+      <div class="project-grid">
+        <article class="work-card" data-categories="vision">
+          <button class="art-trigger" data-index="0" type="button" aria-label="Explore Deaf Connect AI" aria-haspopup="dialog"><span class="cover cover-0"></span><span class="open-case">View project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <div class="card-info"><span>Sign recognition</span><i></i>16 signs</div>
+          <h3><button type="button" data-index="0" aria-haspopup="dialog">Deaf Connect AI</button></h3>
+          <p>Translates hand signs into speech and spoken words into text using a webcam and microphone.</p>
+          <div class="quick-links"><a href="https://deaf-connect-ai-website.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer/Deaf-Connect" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg> Code</a><button type="button" data-index="0" aria-haspopup="dialog">Details <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
         </article>
-        <article class="exp-card">
-          <div class="exp-date">Jun 2024 – Aug 2024 · On-site</div>
-          <div class="exp-role">AI &amp; Machine Learning Engineer Intern</div>
-          <div class="exp-org">United Software &amp; Technologies International Pvt. Ltd.</div>
-          <p class="exp-body">
-            Engineered the <strong>Smart Face Attendance System</strong> (OpenCV, DeepFace, Streamlit) with live webcam enrollment, 320×240 frame verification, deduplicated CSV export, and real-time MediaPipe hand-tracking utilities.
-          </p>
-          <div style="margin-top:12px;">
-            <button type="button" class="btn btn-sm view-usti-cert">📄 View Internship Letter</button>
-          </div>
+        <article class="work-card" data-categories="vision medical">
+          <button class="art-trigger" data-index="1" type="button" aria-label="Explore NeuroScan AI" aria-haspopup="dialog"><span class="cover cover-1"></span><span class="open-case">View project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <div class="card-info"><span>Medical imaging</span><i></i>82.1% accuracy</div>
+          <h3><button type="button" data-index="1" aria-haspopup="dialog">NeuroScan AI</button></h3>
+          <p>Classifies MRI scans into four categories with a model that runs in the browser.</p>
+          <div class="quick-links"><a href="https://neuro-scan-ai-kappa.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer/NeuroScan-AI" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg> Code</a><button type="button" data-index="1" aria-haspopup="dialog">Details <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
         </article>
-        <article class="exp-card">
-          <div class="exp-date">Nov 2021 – Dec 2022 · Remote</div>
-          <div class="exp-role">Data Analyst Intern</div>
-          <div class="exp-org">NSDIC</div>
-          <p class="exp-body">
-            Analyzed workforce and compensation datasets remotely using SQL, Power BI, and Excel—auditing headcount, leave utilization, and salary metrics into interactive self-serve HR dashboards.
-          </p>
+        <article class="work-card" data-categories="agent">
+          <button class="art-trigger" data-index="2" type="button" aria-label="Explore AI Career Copilot" aria-haspopup="dialog"><span class="cover cover-2"></span><span class="open-case">View project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <div class="card-info"><span>Agentic AI</span><i></i>4 nodes</div>
+          <h3><button type="button" data-index="2" aria-haspopup="dialog">AI Career Copilot</button></h3>
+          <p>Compares a résumé with a job description and routes the result to one of two AI agents.</p>
+          <div class="quick-links"><a href="https://ahmedai-engineer.github.io/AI-Career-Copilot-multi-agent-system/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer/AI-Career-Copilot-multi-agent-system" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg> Code</a><button type="button" data-index="2" aria-haspopup="dialog">Details <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
+        </article>
+        <article class="work-card" data-categories="vision agent">
+          <button class="art-trigger" data-index="3" type="button" aria-label="Explore AI Plant Disease Doctor" aria-haspopup="dialog"><span class="cover cover-3"></span><span class="open-case">View project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <div class="card-info"><span>Plant health</span><i></i>89.5% precision</div>
+          <h3><button type="button" data-index="3" aria-haspopup="dialog">AI Plant Disease Doctor</button></h3>
+          <p>Detects signs of disease in leaf photos and connects the results to a conversational assistant.</p>
+          <div class="quick-links"><a href="https://ahmedai-engineer.github.io/AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer/AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg> Code</a><button type="button" data-index="3" aria-haspopup="dialog">Details <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
+        </article>
+        <article class="work-card" data-categories="vision">
+          <button class="art-trigger" data-index="4" type="button" aria-label="Explore Smart Face Attendance System" aria-haspopup="dialog"><span class="cover cover-4"></span><span class="open-case">View project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <div class="card-info"><span>Face recognition</span><i></i>128-D descriptors</div>
+          <h3><button type="button" data-index="4" aria-haspopup="dialog">Smart Face Attendance System</button></h3>
+          <p>Checks faces against enrolled profiles and records attendance once per person per day.</p>
+          <div class="quick-links"><a href="https://ahmedai-engineer.github.io/smart-face-attendance-system/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer/smart-face-attendance-system" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg> Code</a><button type="button" data-index="4" aria-haspopup="dialog">Details <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
+        </article>
+        <article class="work-card" data-categories="vision">
+          <button class="art-trigger" data-index="5" type="button" aria-label="Explore Hand Gesture YouTube Controller" aria-haspopup="dialog"><span class="cover cover-5"></span><span class="open-case">View project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span></button>
+          <div class="card-info"><span>Gesture control</span><i></i>5 gestures</div>
+          <h3><button type="button" data-index="5" aria-haspopup="dialog">Hand Gesture YouTube Controller</button></h3>
+          <p>Turns five finger gestures into playback controls for YouTube, including volume and mute.</p>
+          <div class="quick-links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7322235031785996289/" target="_blank" rel="noopener noreferrer">Video demo <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer/Hand-Gesture-YouTube-Controller" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg> Code</a><button type="button" data-index="5" aria-haspopup="dialog">Details <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
         </article>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="block reveal" id="skills">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">Technical Arsenal</div>
-          <h2 class="sec-title">Skills &amp; Production Stack</h2>
-        </div>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-col">
-          <h3>Agentic AI &amp; LLM</h3>
-          <ul>
-            <li>LangGraph &amp; LangChain</li>
-            <li>Multi-Agent StateGraphs</li>
-            <li>Groq (Llama 3.3 70B)</li>
-            <li>Google Gemini 2.0 Flash</li>
-            <li>Prompt Engineering</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3>Computer Vision</h3>
-          <ul>
-            <li>OpenCV &amp; MediaPipe</li>
-            <li>YOLOv8 / YOLO11</li>
-            <li>DeepFace &amp; face-api</li>
-            <li>Object Detection</li>
-            <li>Gesture &amp; Face Tracking</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3>Deep Learning</h3>
-          <ul>
-            <li>TensorFlow &amp; Keras</li>
-            <li>TensorFlow.js (Browser)</li>
-            <li>PyTorch &amp; MobileNetV2</li>
-            <li>Data Augmentation</li>
-            <li>Scikit-learn &amp; Evaluation</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3>Speech &amp; NLP</h3>
-          <ul>
-            <li>Google SpeechRecognition</li>
-            <li>Offline TTS (pyttsx3)</li>
-            <li>Web Speech API</li>
-            <li>PDF.js &amp; pypdf</li>
-            <li>NLTK &amp; Text Pipelines</li>
-          </ul>
-        </div>
-        <div class="skill-col">
-          <h3>Engineering</h3>
-          <ul>
-            <li>Python, JS, React, Vite</li>
-            <li>FastAPI &amp; Streamlit</li>
-            <li>Docker &amp; Git/GitHub</li>
-            <li>Vercel &amp; GitHub Pages</li>
-            <li>MySQL, Pandas, NumPy</li>
-          </ul>
-        </div>
+    <section class="career" id="experience"><div class="wrap section split">
+      <div class="section-intro appear"><div class="label micro">02 / Career</div><h2>Experience<span>.</span></h2><p>My work started with workforce analytics. I now build and deploy models that interpret images, gestures and language.</p></div>
+      <ol class="history">
+        <li class="appear"><div class="dates">Mar – Jun 2025<i></i>On-site</div><h3>AI/ML Engineer Intern</h3><div class="org">Al-Khwarizmi Institute of Computer Science, UET Lahore</div><p>I trained a YOLOv8 model to detect four plant diseases and healthy leaves. It achieved 89.5% precision and 77.4% mAP@50. I also worked on computer vision and language processing pipelines using TensorFlow, PyTorch and OpenCV.</p></li>
+        <li class="appear"><div class="dates">Jun – Aug 2024<i></i>On-site</div><h3>AI & Machine Learning Engineer Intern</h3><div class="org">United Software & Technologies International</div><p>I built a face attendance system with webcam enrollment, daily duplicate checks and CSV export. I also developed real-time hand tracking utilities using MediaPipe.</p><a href="https://www.linkedin.com/in/ahmedawan08/details/experience/" target="_blank" rel="noopener noreferrer" class="text-link">Experience on LinkedIn <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li class="appear"><div class="dates">Nov 2021 – Dec 2022<i></i>Remote</div><h3>Data Analyst Intern</h3><div class="org">NSDIC</div><p>I analyzed headcount, compensation and leave data with SQL and Excel, then built Power BI dashboards so HR teams could explore the results.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="wrap section split" id="skills">
+      <div class="section-intro appear"><div class="label micro">03 / Expertise</div><h2>Skills<span>.</span></h2><p>I work across the machine learning pipeline, from preparing data and training models to delivering browser apps and APIs.</p></div>
+      <div class="expertise appear">
+        <details open><summary>Computer vision <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary><p>OpenCV, MediaPipe, YOLOv8, YOLO11, DeepFace, face-api.js, object detection, hand and face tracking</p></details>
+        <details ><summary>Agentic AI & language models <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary><p>LangGraph, LangChain, multi-agent workflows, Groq, Llama 3.3 70B, Gemini 2.0 Flash, prompt engineering</p></details>
+        <details ><summary>Deep learning <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary><p>TensorFlow, Keras, TensorFlow.js, PyTorch, MobileNetV2, scikit-learn, data augmentation, model evaluation</p></details>
+        <details ><summary>Speech & NLP <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary><p>Google SpeechRecognition, pyttsx3, Web Speech API, PDF.js, pypdf, NLTK, text processing</p></details>
+        <details ><summary>Software & deployment <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary><p>Python, JavaScript, React, Vite, FastAPI, Streamlit, Docker, Git, GitHub Pages, Vercel, MySQL, pandas, NumPy</p></details>
       </div>
     </section>
 
-    <!-- Education & Verified Certifications -->
-    <section class="block reveal" id="credentials">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">Academic &amp; Verified Credibility</div>
-          <h2 class="sec-title">Education, Experience Letters &amp; Certifications</h2>
+    <section class="wrap section" id="credentials">
+      <div class="section-head appear"><div><div class="label micro">04 / Education</div><h2>Credentials<span>.</span></h2></div><a href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener noreferrer" class="text-link">View on LinkedIn <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="qualifications">
+        <article class="degree appear"><div class="micro">Dec 2022 – Jun 2026</div><h3>BBIT, Artificial Intelligence major</h3><p>University of Engineering and Technology, Lahore</p>
+          <div class="degree-foot"><div>Final year project<br><b>Deaf Connect AI</b></div><span>Grade A</span></div></article>
+        <div class="certs appear">
+          <a href="https://learn.microsoft.com/en-gb/users/ahmedawan-3823/credentials/certification/azure-ai-fundamentals" target="_blank" rel="noopener noreferrer"><span><b>Azure AI Fundamentals</b><small>Microsoft &nbsp;·&nbsp; Aug 2025</small></span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener noreferrer"><span><b>AI, Machine Learning, Deep Learning & Communication</b><small>KICS · NAVTTC &nbsp;·&nbsp; Jun 2025</small></span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://coursera.org/verify/professional-cert/IESFUAX9IKE3" target="_blank" rel="noopener noreferrer"><span><b>Data Analyst Professional Certificate</b><small>IBM &nbsp;·&nbsp; Jan 2025</small></span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://coursera.org/verify/professional-cert/WZORZZ8U3RER" target="_blank" rel="noopener noreferrer"><span><b>Data Analytics Professional Certificate</b><small>Google &nbsp;·&nbsp; Jan 2025</small></span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/ahmedawan08/details/experience/" target="_blank" rel="noopener noreferrer"><span><b>AI & ML Internship Certificate</b><small>USTI &nbsp;·&nbsp; 2024 &nbsp;·&nbsp; USTI/Intern/0924/0007</small></span><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <details><summary>7 additional courses <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary>
+            <a href="https://www.coursera.org/account/accomplishments/verify/Q4HGQTPE668R" target="_blank" rel="noopener noreferrer">Python for Data Science & AI (IBM) <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/JP9AFUNCN7VO" target="_blank" rel="noopener noreferrer">Databases & SQL for Data Science (IBM) <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/D3OOVGC50V96" target="_blank" rel="noopener noreferrer">Data Analysis with Python (IBM) <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/Y98W3RVAJINX" target="_blank" rel="noopener noreferrer">Data Visualization with Python (IBM) <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/JIT9U50PQKQ1" target="_blank" rel="noopener noreferrer">Python Project for Data Science (IBM) <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/6Y1RMJ2DPO6V" target="_blank" rel="noopener noreferrer">IBM Data Analyst Capstone Project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://www.coursera.org/account/accomplishments/verify/2S9LOMA2XMVS" target="_blank" rel="noopener noreferrer">Google Data Analytics Capstone <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          </details>
         </div>
-        <a class="btn btn-sm" href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener">🔗 All Certifications on LinkedIn</a>
-      </div>
-      <div class="projects-grid">
-        <div class="cred-card">
-          <div class="exp-date">Dec 2022 – Jun 2026</div>
-          <div class="exp-role">BBIT — Major in Artificial Intelligence</div>
-          <div class="exp-org">University of Engineering and Technology (UET), Lahore</div>
-          <p class="exp-body">
-            Final Year Project (<strong>Deaf Connect AI</strong>) graded <strong>A</strong>. Core coursework in Artificial Intelligence, Machine Learning, Deep Learning, Data Analytics, and Database Systems.
-          </p>
-        </div>
-        <div class="cred-card">
-          <div class="exp-date">Official Verification</div>
-          <div class="exp-role">Verified Credentials Summary</div>
-          <ul class="proj-bullets" style="margin-top:8px;margin-bottom:0;">
-            <li><strong>Microsoft Certified:</strong> Azure AI Fundamentals (<a href="https://learn.microsoft.com/en-gb/users/ahmedawan-3823/credentials/certification/azure-ai-fundamentals" target="_blank" rel="noopener" style="color:var(--cyan);">Verify</a>)</li>
-            <li><strong>NAVTTC AI &amp; Machine Learning:</strong> KICS, UET Lahore (Mar–Jun 2025)</li>
-            <li><strong>USTI Internship Certificate:</strong> Ref <code>USTI/Intern/0924/0007</code></li>
-            <li><strong>IBM Data Analyst &amp; Google Data Analytics:</strong> Coursera Verified</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="certs-grid" id="certsGrid"></div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact-card reveal" id="contact">
-      <h2>Let's Build Intelligent Systems Together</h2>
-      <p>
-        Available for full-time AI/ML Engineer, Computer Vision, and Agentic AI roles, as well as high-impact freelance builds.
-      </p>
-      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/ahmedawan08" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        <a class="btn" href="https://wa.me/923706527423?text=Hi%20Ahmed%2C%20I%20saw%20your%20AI%2FML%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">💬 WhatsApp (+92 370 6527423)</a>
-        <a class="btn" href="https://github.com/AhmedAI-Engineer" target="_blank" rel="noopener">View GitHub Profile</a>
-        <a class="btn" href="https://www.upwork.com/freelancers/~011cfc785a9c8c0b62" target="_blank" rel="noopener">Hire on Upwork</a>
-        <a class="btn" href="mailto:ahmedawanbbit@gmail.com">ahmedawanbbit@gmail.com</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      © 2026 <strong>Ahmed Awan</strong> · Built &amp; deployed on GitHub Pages (<code>AhmedAI-Engineer.github.io</code>)
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div><div class="availability"><span class="status"></span>Open to roles and freelance projects</div>
+          <h2>Let’s talk<span>.</span></h2>
+          <div class="email-line"><a href="mailto:ahmedawanbbit@gmail.com">ahmedawanbbit@gmail.com</a>
+            <button type="button" data-copy="email" aria-label="Copy email address"><svg class="icon " aria-hidden="true"><use href="#copy"/></svg></button>
+            <span role="status" class="feedback"></span>
+          </div>
+        </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/ahmedawan08" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/AhmedAI-Engineer" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://wa.me/923706527423?text=Hi%20Ahmed%2C%20I%20saw%20your%20AI%2FML%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.upwork.com/freelancers/~011cfc785a9c8c0b62" target="_blank" rel="noopener noreferrer">Upwork <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="foot"><span>© <span id="year">2026</span> Ahmed Awan</span><span><svg class="icon " aria-hidden="true"><use href="#location"/></svg> Punjab, Pakistan</span><a href="#top">Back to top <svg class="icon " aria-hidden="true"><use href="#down"/></svg></a></div>
     </div>
   </footer>
 
-  <!-- Sample Data & Test Kit Modal -->
-  <div class="modal-backdrop" id="sampleModal">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <div class="sec-eyebrow" style="margin-bottom:2px;">Shareable Project Test Data</div>
-          <h3 id="modalTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;"></h3>
-        </div>
-        <button type="button" class="btn btn-sm" id="closeModalBtn">✕ Close</button>
-      </div>
-      <p id="modalIntro" style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;"></p>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <strong style="font-size:0.82rem;color:var(--cyan);">Ready-to-Use Sample Data / Test Inputs:</strong>
-        <button type="button" class="btn btn-sm" id="copySampleBtn">📋 Copy Sample Data</button>
-      </div>
-      <pre class="sample-pre" id="modalSamplePre"></pre>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;" id="modalActions"></div>
-    </div>
-  </div>
-
-  <!-- Certificate Lightbox Modal -->
-  <div class="modal-backdrop" id="certModal">
-    <div class="modal" style="max-width:900px;">
-      <div class="modal-head">
-        <div>
-          <div class="sec-eyebrow" style="margin-bottom:2px;">Verified Credential</div>
-          <h3 id="certModalTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;"></h3>
-        </div>
-        <button type="button" class="btn btn-sm" id="closeCertModalBtn">✕ Close</button>
-      </div>
-      <img id="certModalImg" class="lightbox-img" src="" alt="Certificate Preview" />
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;">
-        <span id="certModalMeta" style="font-size:0.84rem;color:var(--muted);"></span>
-        <div id="certModalActions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+  <dialog id="project" aria-labelledby="case-title">
+    <div class="dialog-inner">
+      <div class="dialog-header"><div class="micro" id="case-number"></div><button type="button" class="close" aria-label="Close project" autofocus><svg class="icon " aria-hidden="true"><use href="#plus"/></svg></button></div>
+      <div class="dialog-body"><h2 id="case-title"></h2><p class="description"></p>
+        <div class="project-links"></div>
+        <div class="stat-pair"></div>
+        <div class="example" hidden></div>
+        <h3>How it works</h3><ul class="method"></ul><div class="tags"></div>
+        <details class="sample"><summary>Sample inputs &amp; test notes <svg class="icon " aria-hidden="true"><use href="#plus"/></svg></summary><p></p><pre></pre><button type="button" data-copy="sample"><svg class="icon " aria-hidden="true"><use href="#copy"/></svg> Copy sample</button><span aria-live="polite" class="feedback"></span></details>
+        <button type="button" class="next-case">Next project <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
-  </div>
-
-  <script>
-    (function () {
-      var PROJECTS = [
-        {
-          id: 'deaf-connect',
-          title: 'Deaf Connect AI',
-          icon: '🤟',
-          categories: ['cv', 'medical'],
-          domain: 'Computer Vision · UET Lahore FYP (Grade A)',
-          metric: '85–95% Test Accuracy (16 Signs)',
-          desc: 'Bidirectional assistive communication platform translating webcam sign language to spoken audio and speech to text with zero specialized hardware.',
-          bullets: [
-            '126-D MediaPipe Hands pipeline (2 hands × 21 × 3) with 20-frame warmup & 6-frame stability filter (CONF ≥ 0.72, 1.5s cooldown).',
-            '5-layer Keras DNN (512→256→128→64→16 Softmax), 10 sentence templates, offline pyttsx3 TTS (148 WPM) & 16 kHz STT.',
-            'Full 3-tab interactive browser studio + FastAPI REST backend + local Streamlit suite.'
-          ],
-          tags: ['TensorFlow', 'MediaPipe', 'FastAPI', 'Streamlit', 'Web Speech API'],
-          liveUrl: 'https://deaf-connect-ai-website.vercel.app/',
-          repoUrl: 'https://github.com/AhmedAI-Engineer/Deaf-Connect',
-          linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7498663839807451136/',
-          linkedinLabel: '📣 LinkedIn Post',
-          sampleIntro: 'Copy these 3-sign sequences or test JSON payloads directly in the Live Interactive Studio (#studio) or FastAPI /predict endpoint:',
-          sampleData: [
-            '16 Supported Signs:',
-            'accident, breathe, can, drink, family, go, help, lonely, mother, now, store, support, we, what, who, wrong',
-            '',
-            'Curated 3-Sign Sequences (_SENT_MAP):',
-            '- ["accident", "now", "help"]  -> "There is an accident, help now!"',
-            '- ["breathe", "help", "now"]   -> "I can\'t breathe, help me now!"',
-            '- ["who", "can", "help"]       -> "Who can help me?"',
-            '- ["go", "store", "now"]       -> "Let\'s go to the store now."',
-            '',
-            'FastAPI POST /build-sentence payload:',
-            '{ "words": ["family", "support", "now"] }'
-          ].join('\n')
-        },
-        {
-          id: 'neuroscan',
-          title: 'NeuroScan AI',
-          icon: '🧠',
-          categories: ['medical', 'cv'],
-          domain: 'Medical Imaging · Full-Stack + TensorFlow.js',
-          metric: '82.1% Acc · 0.82 Macro F1',
-          desc: 'Brain tumor MRI classifier across 4 categories (Glioma, Meningioma, No Tumor, Pituitary) running MobileNetV2 weights directly in-browser via TensorFlow.js.',
-          bullets: [
-            'Transfer-learned MobileNetV2 (224×224×3, GlobalAveragePooling2D, Dropout 0.3) evaluated on 1,600 held-out MRI scans.',
-            'Converted Keras weights to TensorFlow.js (0 server setup, 32/32 Keras parity) with 4 one-click sample MRI scans.',
-            'Includes hardened FastAPI backend (Docker & Render ready) and responsive React + Vite UI.'
-          ],
-          tags: ['MobileNetV2', 'TensorFlow.js', 'FastAPI', 'React', 'Docker'],
-          liveUrl: 'https://neuro-scan-ai-kappa.vercel.app/',
-          repoUrl: 'https://github.com/AhmedAI-Engineer/NeuroScan-AI',
-          linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7500164158752178178/',
-          linkedinLabel: '📣 LinkedIn Post',
-          sampleIntro: 'Open the live app to test 4 built-in MRI scans (Glioma, Meningioma, No Tumor, Pituitary) directly in your browser, or test the FastAPI endpoint:',
-          sampleData: [
-            'Target Classes: ["Glioma", "Meningioma", "No Tumor", "Pituitary"]',
-            'Input Shape: 224 x 224 x 3 RGB (normalized / 255.0)',
-            '',
-            'Sample REST Inference (curl):',
-            'curl -X POST https://your-backend.onrender.com/predict -F "file=@sample_glioma.jpg"',
-            '',
-            'Expected JSON Response:',
-            '{',
-            '  "prediction": "Glioma",',
-            '  "confidence": 99.41,',
-            '  "probabilities": { "Glioma": 99.41, "Meningioma": 0.59, "No Tumor": 0.0, "Pituitary": 0.0 }',
-            '}'
-          ].join('\n')
-        },
-        {
-          id: 'career-copilot',
-          title: 'AI Career Copilot',
-          icon: '🧭',
-          categories: ['agentic'],
-          domain: 'Agentic AI · LangGraph StateGraph',
-          metric: '4-Node Conditional Graph',
-          desc: 'Stateful multi-agent system parsing PDF resumes, scoring job-description alignment (0–100), and routing to Cover Letter Writer or Skill-Gap Advisor.',
-          bullets: [
-            'Explicit LangGraph StateGraph: resume_analyzer → job_matcher → route_after_match (≥ 60 vs < 60).',
-            'Live interactive web app with client-side PDF.js parsing, 1-click Strong & Skill-Gap demos, and Markdown export.',
-            'Supports zero-setup Instant Mode, BYOK Groq Llama 3.3 70B, and FastAPI POST /analyze.'
-          ],
-          tags: ['LangGraph', 'LangChain', 'Groq Llama 3.3', 'PDF.js', 'FastAPI'],
-          liveUrl: 'https://ahmedai-engineer.github.io/AI-Career-Copilot-multi-agent-system/',
-          repoUrl: 'https://github.com/AhmedAI-Engineer/AI-Career-Copilot-multi-agent-system',
-          linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7502831216019005440/',
-          linkedinLabel: '📣 LinkedIn Post',
-          sampleIntro: 'Copy this sample Resume + Job Description to test the Strong Match (≥ 60 → Cover Letter) or Skill-Gap (< 60) route in the live app:',
-          sampleData: [
-            '=== SAMPLE RESUME ===',
-            'Ahmed Awan — AI/ML Engineer | Computer Vision & Agentic AI',
-            'Skills: Python, LangGraph, LangChain, Groq Llama 3.3, FastAPI, TensorFlow, PyTorch, YOLOv8, OpenCV, MediaPipe, Docker',
-            'Projects: Deaf Connect AI (FYP Grade A), NeuroScan AI (82.1% Acc), AI Plant Doctor (89.5% Precision)',
-            '',
-            '=== SAMPLE JOB DESCRIPTION (STRONG MATCH >= 60) ===',
-            'Role: Junior AI / Agentic Systems Engineer',
-            'Required: Python, FastAPI, LangGraph/LangChain multi-agent orchestration, Computer Vision (YOLO/OpenCV/TensorFlow), Docker.'
-          ].join('\n')
-        },
-        {
-          id: 'plant-doctor',
-          title: 'AI Plant Disease Doctor',
-          icon: '🌿',
-          categories: ['cv', 'agentic'],
-          domain: 'Computer Vision + Gemini 2.0 Flash',
-          metric: '89.5% Precision · 77.4% mAP@50',
-          desc: 'YOLOv8 leaf disease detector across 5 classes with annotated bounding boxes, symptom/treatment mapping, and an interactive advisory chatbot.',
-          bullets: [
-            'Custom YOLOv8 model detecting Leaf Spot, Powdery Mildew, Rust, Blight, and Healthy leaves.',
-            'Migrated chatbot to google-genai (Gemini 2.0 Flash) with structured disease_info.json lookup & CLI opencv.py.',
-            'Live web demo with 5 sample leaf scans, bounding-box plot, and instant + Gemini advisory chat.'
-          ],
-          tags: ['YOLOv8', 'PyTorch', 'Gemini 2.0 Flash', 'Streamlit', 'FastAPI'],
-          liveUrl: 'https://ahmedai-engineer.github.io/AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance/',
-          repoUrl: 'https://github.com/AhmedAI-Engineer/AI-Plant-Disease-DOCTOR-with-ChatBot-Assistance',
-          linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7327412865236131840/',
-          linkedinLabel: '🎥 Video Demo',
-          sampleIntro: 'Structured symptom & treatment knowledge base (disease_info.json) + sample chatbot prompts:',
-          sampleData: [
-            '{',
-            '  "Leaf Spot": { "symptoms": "Brown/black circular spots with yellow halos.", "treatment": "Remove affected leaves, avoid overhead watering, apply copper fungicide." },',
-            '  "Powdery Mildew": { "symptoms": "White/gray powdery patches on leaves and stems.", "treatment": "Improve airflow; apply neem oil or sulfur spray." },',
-            '  "Rust": { "symptoms": "Orange/reddish-brown pustules on leaf undersides.", "treatment": "Prune infected leaves; apply sulfur or copper fungicide." },',
-            '  "Blight": { "symptoms": "Sudden browning, wilting, and black stem lesions.", "treatment": "Remove infected plants; improve soil drainage and apply fungicide." }',
-            '}',
-            '',
-            'Sample Chat Prompt: "What treatment should I apply for Leaf Spot and how do I prevent spread?"'
-          ].join('\n')
-        },
-        {
-          id: 'face-attendance',
-          title: 'Smart Face Attendance System',
-          icon: '📸',
-          categories: ['cv'],
-          domain: 'Real-Time Biometrics · DeepFace',
-          metric: '128-D Live + Daily Deduplication',
-          desc: 'Real-time facial recognition attendance platform with user enrollment, enforce_detection=True verification, daily CSV deduplication, and one-click export.',
-          bullets: [
-            'Supports live webcam, photo upload, and 1-click sample check-ins in-browser using 128-D face descriptors.',
-            'Prevents duplicate marks on the same calendar day (utils.py) and exports attendance.csv.',
-            'Includes Streamlit control panel, standalone init_data.py CLI, and FastAPI DeepFace server.'
-          ],
-          tags: ['DeepFace', 'OpenCV', 'face-api.js', 'Streamlit', 'FastAPI'],
-          liveUrl: 'https://ahmedai-engineer.github.io/smart-face-attendance-system/',
-          repoUrl: 'https://github.com/AhmedAI-Engineer/smart-face-attendance-system',
-          linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7333248037940527104/',
-          linkedinLabel: '🎥 Video Demo',
-          sampleIntro: 'Sample attendance.csv output format generated by utils.py and the live web app:',
-          sampleData: [
-            'Name,Timestamp',
-            'ahmed awan,2026-12-12 09:05:14',
-            'abdul ahad,2026-12-12 09:07:42',
-            'farz image,2026-12-12 09:12:08',
-            '',
-            'Deduplication Rule (utils.py):',
-            '- Normalizes name (.strip().lower()) and checks YYYY-MM-DD prefix before appending.',
-            '- Repeat scans on the same day return False ("Already marked today").'
-          ].join('\n')
-        },
-        {
-          id: 'youtube-gesture',
-          title: 'Hand Gesture YouTube Controller',
-          icon: '🖐',
-          categories: ['cv'],
-          domain: 'Real-Time CV · Desktop Automation',
-          metric: '5 Debounced Gestures',
-          desc: 'Touchless media playback controller using OpenCV, single-hand MediaPipe landmarks, handedness-aware thumb geometry, and PyAutoGUI automation.',
-          bullets: [
-            'Single-hand tracking (max_num_hands=1) with Right/Left handedness-aware thumb detection.',
-            'Edge-triggered Play/Pause (k) & Mute (m) plus cooldown-gated Volume Up/Down and Next Track.',
-            'Pinned mediapipe<=0.10.14 in requirements.txt with frame-failure guards and clean resource release.'
-          ],
-          tags: ['OpenCV', 'MediaPipe', 'PyAutoGUI', 'Python'],
-          liveUrl: null,
-          repoUrl: 'https://github.com/AhmedAI-Engineer/Hand-Gesture-YouTube-Controller',
-          linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7322235031785996289/',
-          linkedinLabel: '🎥 Video Demo',
-          sampleIntro: 'Gesture-to-hotkey mapping table & 2-command local launch:',
-          sampleData: [
-            'Finger Count -> YouTube / Media Action (Debounced)',
-            '1 Finger     -> Play / Pause ("k", edge-triggered)',
-            '2 Fingers    -> Mute / Unmute ("m", edge-triggered)',
-            '3 Fingers    -> Volume Up ("volumeup", 0.35s cooldown)',
-            '4 Fingers    -> Volume Down ("volumedown", 0.35s cooldown)',
-            '5 Fingers    -> Next Track ("nexttrack", 1.20s cooldown)',
-            '',
-            'Run Locally:',
-            'git clone https://github.com/AhmedAI-Engineer/Hand-Gesture-YouTube-Controller.git',
-            'cd Hand-Gesture-YouTube-Controller && pip install -r requirements.txt && python main.py'
-          ].join('\n')
-        }
-      ];
-
-      var grid = document.getElementById('projectsGrid');
-      var modal = document.getElementById('sampleModal');
-      var modalTitle = document.getElementById('modalTitle');
-      var modalIntro = document.getElementById('modalIntro');
-      var modalPre = document.getElementById('modalSamplePre');
-      var modalActions = document.getElementById('modalActions');
-
-      function openSampleModal(proj) {
-        modalTitle.textContent = proj.icon + ' ' + proj.title + ' — Test Data';
-        modalIntro.textContent = proj.sampleIntro;
-        modalPre.textContent = proj.sampleData;
-        modalActions.innerHTML = '';
-        if (proj.liveUrl) {
-          var aLive = document.createElement('a');
-          aLive.className = 'btn btn-primary btn-sm';
-          aLive.href = proj.liveUrl;
-          aLive.target = '_blank';
-          aLive.rel = 'noopener';
-          aLive.textContent = '🚀 Open Live App to Test';
-          modalActions.appendChild(aLive);
-        }
-        var aRepo = document.createElement('a');
-        aRepo.className = 'btn btn-sm';
-        aRepo.href = proj.repoUrl;
-        aRepo.target = '_blank';
-        aRepo.rel = 'noopener';
-        aRepo.textContent = '💻 GitHub Repository';
-        modalActions.appendChild(aRepo);
-        modal.classList.add('open');
-      }
-
-      PROJECTS.forEach(function (p) {
-        var card = document.createElement('article');
-        card.className = 'proj-card reveal';
-        card.setAttribute('data-cats', p.categories.join(' '));
-
-        var liveBtn = p.liveUrl
-          ? '<a class="btn btn-primary btn-sm" href="' + p.liveUrl + '" target="_blank" rel="noopener">🚀 Live Demo</a>'
-          : '';
-        var liBtn = '<a class="btn btn-sm" href="' + p.linkedinUrl + '" target="_blank" rel="noopener">' + p.linkedinLabel + '</a>';
-        var repoBtn = '<a class="btn btn-sm" href="' + p.repoUrl + '" target="_blank" rel="noopener">💻 GitHub</a>';
-        var dataBtn = '<button type="button" class="btn btn-sm sample-btn">🧪 Sample Data</button>';
-
-        card.innerHTML =
-          '<div>' +
-            '<div class="proj-top">' +
-              '<span class="proj-domain">' + p.domain + '</span>' +
-              '<span class="proj-metric">' + p.metric + '</span>' +
-            '</div>' +
-            '<h3 class="proj-title"><span>' + p.icon + '</span><span>' + p.title + '</span></h3>' +
-            '<p class="proj-desc">' + p.desc + '</p>' +
-            '<ul class="proj-bullets">' + p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
-            '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
-          '</div>' +
-          '<div class="proj-actions">' + liveBtn + liBtn + repoBtn + dataBtn + '</div>';
-
-        card.querySelector('.sample-btn').addEventListener('click', function () {
-          openSampleModal(p);
-        });
-        grid.appendChild(card);
-      });
-
-      // Filter buttons
-      document.querySelectorAll('.filter-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var f = btn.getAttribute('data-filter');
-          document.querySelectorAll('.proj-card').forEach(function (c) {
-            var cats = c.getAttribute('data-cats') || '';
-            if (f === 'all' || cats.indexOf(f) !== -1) c.classList.remove('hidden');
-            else c.classList.add('hidden');
-          });
-        });
-      });
-
-      // Modal controls
-      document.getElementById('closeModalBtn').addEventListener('click', function () {
-        modal.classList.remove('open');
-      });
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) modal.classList.remove('open');
-      });
-      document.getElementById('copySampleBtn').addEventListener('click', function () {
-        navigator.clipboard.writeText(modalPre.textContent || '').then(function () {
-          var b = document.getElementById('copySampleBtn');
-          b.textContent = '✓ Copied!';
-          setTimeout(function () { b.textContent = '📋 Copy Sample Data'; }, 1400);
-        });
-      });
-      document.getElementById('copyEmailHeroBtn').addEventListener('click', function () {
-        navigator.clipboard.writeText('ahmedawanbbit@gmail.com').then(function () {
-          var b = document.getElementById('copyEmailHeroBtn');
-          b.textContent = '✓ ahmedawanbbit@gmail.com';
-          setTimeout(function () { b.textContent = '✉ Copy Email'; }, 1800);
-        });
-      });
-
-      // Verified Certificates Gallery
-      var CERTS = [
-        {
-          id: 'azure-ai',
-          title: 'Microsoft Certified: Azure AI Fundamentals',
-          issuer: 'Microsoft · Issued Aug 2025',
-          img: './assets/certs/microsoft-azure-ai.jpg',
-          verifyUrl: 'https://learn.microsoft.com/en-gb/users/ahmedawan-3823/credentials/certification/azure-ai-fundamentals',
-          verifyLabel: '✓ Verify on Microsoft Learn'
-        },
-        {
-          id: 'kics-navttc',
-          title: 'AI (Machine Learning, Deep Learning & Communication)',
-          issuer: 'KICS, UET Lahore (NAVTTC) · Mar–Jun 2025',
-          img: './assets/certs/kics-navttc.jpg',
-          verifyUrl: 'https://www.linkedin.com/in/ahmedawan08/details/certifications/',
-          verifyLabel: '🔗 View on LinkedIn'
-        },
-        {
-          id: 'usti-intern',
-          title: 'AI & ML Engineer Internship Certificate',
-          issuer: 'United Software & Technologies Intl. · Ref USTI/Intern/0924/0007',
-          img: './assets/certs/usti-internship.jpg',
-          verifyUrl: 'https://www.linkedin.com/in/ahmedawan08/details/experience/',
-          verifyLabel: '🔗 Experience on LinkedIn'
-        },
-        {
-          id: 'ibm-analyst',
-          title: 'IBM Data Analyst Professional Certificate',
-          issuer: 'IBM (9 Courses) · Issued Jan 25, 2025',
-          img: './assets/certs/ibm-data-analyst.jpg',
-          verifyUrl: 'https://coursera.org/verify/professional-cert/IESFUAX9IKE3',
-          verifyLabel: '✓ Verify on Coursera'
-        },
-        {
-          id: 'google-analytics',
-          title: 'Google Data Analytics Professional Certificate',
-          issuer: 'Google (8 Courses) · Issued Jan 21, 2025',
-          img: './assets/certs/google-data-analytics.jpg',
-          verifyUrl: 'https://coursera.org/verify/professional-cert/WZORZZ8U3RER',
-          verifyLabel: '✓ Verify on Coursera'
-        }
-      ];
-
-      var certsGrid = document.getElementById('certsGrid');
-      var certModal = document.getElementById('certModal');
-      var certModalTitle = document.getElementById('certModalTitle');
-      var certModalImg = document.getElementById('certModalImg');
-      var certModalMeta = document.getElementById('certModalMeta');
-      var certModalActions = document.getElementById('certModalActions');
-
-      function openCertModal(cert) {
-        certModalTitle.textContent = cert.title;
-        certModalImg.src = cert.img;
-        certModalImg.alt = cert.title;
-        certModalMeta.textContent = cert.issuer;
-        certModalActions.innerHTML = '';
-        if (cert.verifyUrl) {
-          var a = document.createElement('a');
-          a.className = 'btn btn-primary btn-sm';
-          a.href = cert.verifyUrl;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.textContent = cert.verifyLabel;
-          certModalActions.appendChild(a);
-        }
-        certModal.classList.add('open');
-      }
-
-      CERTS.forEach(function (c) {
-        var card = document.createElement('article');
-        card.className = 'cert-card';
-        card.innerHTML =
-          '<div class="cert-thumb-wrap">' +
-            '<img class="cert-thumb" src="' + c.img + '" alt="' + c.title + '" loading="lazy" />' +
-            '<span class="cert-zoom-badge">🔍 View</span>' +
-          '</div>' +
-          '<div class="cert-body">' +
-            '<div class="cert-title">' + c.title + '</div>' +
-            '<div class="cert-meta">' + c.issuer + '</div>' +
-          '</div>' +
-          '<div class="cert-actions">' +
-            '<button type="button" class="btn btn-sm zoom-cert-btn">🔍 Preview</button>' +
-            '<a class="btn btn-primary btn-sm" href="' + c.verifyUrl + '" target="_blank" rel="noopener">' + c.verifyLabel + '</a>' +
-          '</div>';
-        card.querySelector('.cert-thumb-wrap').addEventListener('click', function () { openCertModal(c); });
-        card.querySelector('.zoom-cert-btn').addEventListener('click', function () { openCertModal(c); });
-        certsGrid.appendChild(card);
-      });
-
-      document.querySelectorAll('.view-usti-cert').forEach(function (btn) {
-        btn.addEventListener('click', function () { openCertModal(CERTS[2]); });
-      });
-
-      // 6th symmetrical card listing all 7 additional verified IBM & Google specialization courses from LinkedIn
-      var EXTRA_CERTS = [
-        { name: 'Python for Data Science & AI (IBM)', id: 'Q4HGQTPE668R' },
-        { name: 'Databases & SQL for Data Science (IBM)', id: 'JP9AFUNCN7VO' },
-        { name: 'Data Analysis with Python (IBM)', id: 'D3OOVGC50V96' },
-        { name: 'Data Visualization with Python (IBM)', id: 'Y98W3RVAJINX' },
-        { name: 'Python Project for Data Science (IBM)', id: 'JIT9U50PQKQ1' },
-        { name: 'IBM Data Analyst Capstone Project', id: '6Y1RMJ2DPO6V' },
-        { name: 'Google Data Analytics Capstone', id: '2S9LOMA2XMVS' }
-      ];
-      var extraCard = document.createElement('article');
-      extraCard.className = 'cert-card';
-      extraCard.innerHTML =
-        '<div class="cert-thumb-wrap cert-summary-banner">' +
-          '<div class="cert-summary-count">7+</div>' +
-          '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:0.95rem;">Verified Coursera Modules</div>' +
-          '<div style="font-size:0.75rem;color:var(--muted);">IBM Data Analyst &amp; Google Data Analytics</div>' +
-        '</div>' +
-        '<div class="cert-body">' +
-          '<div class="cert-title">Specialization Coursework</div>' +
-          '<div class="cert-meta" style="line-height:1.55;">' +
-            EXTRA_CERTS.map(function (ec) {
-              return '• ' + ec.name.replace(' (IBM)', '') + ' (<a href="https://www.coursera.org/account/accomplishments/verify/' + ec.id + '" target="_blank" rel="noopener" style="color:var(--cyan);">' + ec.id + '</a>)';
-            }).join('<br />') +
-          '</div>' +
-        '</div>' +
-        '<div class="cert-actions">' +
-          '<a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/ahmedawan08/details/certifications/" target="_blank" rel="noopener">🔗 All 11 Credentials on LinkedIn</a>' +
-        '</div>';
-      certsGrid.appendChild(extraCard);
-      document.getElementById('closeCertModalBtn').addEventListener('click', function () {
-        certModal.classList.remove('open');
-      });
-      certModal.addEventListener('click', function (e) {
-        if (e.target === certModal) certModal.classList.remove('open');
-      });
-
-      // Scroll reveal observer
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
-
-      // Interactive 3D-feel Neural Particle Canvas
-      var canvas = document.getElementById('heroCanvas');
-      var ctx = canvas.getContext('2d');
-      var mouse = { x: -9999, y: -9999 };
-      var particles = [];
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-      for (var i = 0; i < 65; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: Math.random() * 2 + 1
-        });
-      }
-
-      function animateCanvas() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-          var dxM = mouse.x - p.x;
-          var dyM = mouse.y - p.y;
-          var distM = Math.sqrt(dxM * dxM + dyM * dyM);
-          if (distM < 160 && distM > 1) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = 'rgba(34, 211, 238, ' + ((1 - distM / 160) * 0.25) + ')';
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-
-          for (var j = i + 1; j < particles.length; j++) {
-            var q = particles[j];
-            var dx = p.x - q.x;
-            var dy = p.y - q.y;
-            var d = Math.sqrt(dx * dx + dy * dy);
-            if (d < 130) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = 'rgba(99, 102, 241, ' + ((1 - d / 130) * 0.16) + ')';
-              ctx.lineWidth = 0.6;
-              ctx.stroke();
-            }
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
-          ctx.fill();
-        }
-        requestAnimationFrame(animateCanvas);
-      }
-      animateCanvas();
-    })();
-  </script>
+  </dialog>
 </body>
 </html>
