@@ -185,6 +185,38 @@ const projects = [
     ],
     "note": "This is a desktop application. The video walkthrough shows the five commands, and the repository contains the source code.",
     "sample": "1 finger   Play or pause     K\n2 fingers  Mute or unmute    M\n3 fingers  Volume up         0.35 s cooldown\n4 fingers  Volume down       0.35 s cooldown\n5 fingers  Next track        1.20 s cooldown\n\nRun locally\ngit clone https://github.com/AhmedAI-Engineer/Hand-Gesture-YouTube-Controller.git\ncd Hand-Gesture-YouTube-Controller\npython -m pip install -r requirements.txt\npython main.py"
+  },
+  {
+    "id": "lifepilot-ai",
+    "title": "LifePilot AI",
+    "app": "https://lifepilot-ai-five.vercel.app",
+    "repo": "https://github.com/AhmedAI-Engineer/LifePilot-AI",
+    "post": null,
+    "tools": ["Next.js 16", "TypeScript", "FastAPI", "LangGraph", "PostgreSQL + pgvector", "Redis"],
+    "stats": [["Next.js 16", "React + Tailwind 4 frontend"], ["Plan → Approve", "Agent workflow"]],
+    "method": [
+      "A LangGraph assistant plans each request, then authorises and executes tool calls. Every call is stored, validated, permission-checked and run through one function.",
+      "Calls always need approval, and bulk actions need it unless autonomy is set to Automatic. The Ask mode holds every change for review.",
+      "Replies stream as NDJSON over HTTP, and a WebSocket keeps the interface and notifications live. Data lives in PostgreSQL with pgvector, with optional Redis."
+    ],
+    "note": "The interface is live. The FastAPI backend and database are run with Docker, so account features need the full stack from the repository.",
+    "sample": "Run with Docker\ncp .env.example .env\ndocker compose up --build\n\nThen open http://localhost:3000"
+  },
+  {
+    "id": "careerpilot-apex",
+    "title": "CareerPilot APEX",
+    "app": "https://careerpilot-apex.vercel.app",
+    "repo": "https://github.com/AhmedAI-Engineer/CareerPilot-APEX",
+    "post": null,
+    "tools": ["Python", "FastAPI", "Vite", "Docker", "Chrome Extension", "Gemini", "Groq"],
+    "stats": [["6", "ATS vendors simulated"], ["20+", "Live job channels"]],
+    "method": [
+      "An exact ATS simulator applies Workday, Taleo, Greenhouse, Lever, Ashby and iCIMS parsing rules and scores a résumé across six weighted dimensions.",
+      "A live job radar pulls from more than 16 keyless channels and can scan any company careers page for embedded ATS feeds or JobPosting data.",
+      "A universal router connects eight AI providers, including Gemini, Groq, DeepSeek and OpenRouter, and a Chrome extension brings it to the job board."
+    ],
+    "note": "The interface is live. The FastAPI backend runs with Docker, so scanning and AI features need the full stack from the repository.",
+    "sample": "Run locally\ncp .env.example .env\ndocker compose up --build"
   }
 ];
 
@@ -284,6 +316,7 @@ function link(name,url){
 function renderExample(id) {
   const host=one('.example');
   host.replaceChildren();
+  if(id==='lifepilot-ai'||id==='careerpilot-apex'){host.hidden=true;return;}
   const eyebrow=textNode('div','Interactive example');
   eyebrow.className='micro';
   const heading=textNode('h3','');
@@ -373,13 +406,14 @@ function openProject(i){
   index=i;
   const p=projects[index];
   const card=cards[i];
-  one('#case-number').textContent='Project '+String(i+1).padStart(2,'0')+' / 06';
+  one('#case-number').textContent='Project '+String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
   one('#case-title').textContent=p.title;
   one('.description').textContent=one('p',card).textContent;
   const links=one('.project-links');
   links.replaceChildren();
   if(p.app) links.append(link('Live demo',p.app));
-  links.append(link(i<3?'LinkedIn':'Video demo',p.post),link('GitHub',p.repo));
+  if(p.post) links.append(link(i<3?'LinkedIn':'Video demo',p.post));
+  links.append(link('GitHub',p.repo));
   one('.stat-pair').replaceChildren(...p.stats.map(([value,caption])=>{
     const item=document.createElement('div');
     item.append(textNode('strong',value),textNode('span',caption));

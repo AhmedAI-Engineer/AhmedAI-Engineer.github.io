@@ -134,6 +134,9 @@ h2 { font-size:clamp(48px,5.35vw,90px); line-height:1.05; letter-spacing:-.059em
 .cover-3 { background-position:right center }
 .cover-4 { background-position:left bottom }
 .cover-5 { background-position:right bottom }
+.cover-6,.cover-7 { background-image:none }
+.cover-6 { background:linear-gradient(135deg,#1e3a8a,#6366f1 55%,#a5b4fc) }
+.cover-7 { background:linear-gradient(135deg,#064e3b,#0d9488 55%,#99f6e4) }
 .open-case { position:absolute; right:18px; bottom:18px; background:white; color:var(--ink); display:flex; align-items:center; gap:8px; padding:10px 17px; border-radius:28px; font-size:14px; font-weight:600; opacity:0; transform:translateY(14px); transition:opacity .3s,transform .35s var(--ease) }
 .art-trigger:hover .cover,.art-trigger:focus-visible .cover { transform:scale(1.06) }
 .art-trigger:hover .open-case,.art-trigger:focus-visible .open-case { opacity:1; transform:translateY(0) }
