@@ -207,7 +207,7 @@ const projects = [
     "title": "CareerPilot APEX",
     "app": "https://careerpilot-apex.vercel.app",
     "repo": "https://github.com/AhmedAI-Engineer/CareerPilot-APEX",
-    "post": null,
+    "post": "https://www.linkedin.com/feed/update/urn:li:share:7543222745413881856/",
     "tools": ["Python", "FastAPI", "Vite", "Docker", "Chrome Extension", "Gemini", "Groq"],
     "stats": [["6", "ATS vendors simulated"], ["20+", "Live job channels"]],
     "method": [
@@ -412,7 +412,7 @@ function openProject(i){
   const links=one('.project-links');
   links.replaceChildren();
   if(p.app) links.append(link('Live demo',p.app));
-  if(p.post) links.append(link(i<3?'LinkedIn':'Video demo',p.post));
+  if(p.post) links.append(link((i<3||i>=6)?'LinkedIn':'Video demo',p.post));
   links.append(link('GitHub',p.repo));
   one('.stat-pair').replaceChildren(...p.stats.map(([value,caption])=>{
     const item=document.createElement('div');
