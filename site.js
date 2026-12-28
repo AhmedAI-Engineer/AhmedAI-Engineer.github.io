@@ -199,7 +199,7 @@ const projects = [
       "Calls always need approval, and bulk actions need it unless autonomy is set to Automatic. The Ask mode holds every change for review.",
       "Replies stream as NDJSON over HTTP, and a WebSocket keeps the interface and notifications live. Data lives in PostgreSQL with pgvector, with optional Redis."
     ],
-    "note": "The interface is live. The FastAPI backend and database are run with Docker, so account features need the full stack from the repository.",
+    "note": "The demo runs the full app, frontend and FastAPI backend. Demo data is temporary and can reset, so run the Docker setup from the repository for persistent data.",
     "sample": "Run with Docker\ncp .env.example .env\ndocker compose up --build\n\nThen open http://localhost:3000"
   },
   {
@@ -215,7 +215,7 @@ const projects = [
       "A live job radar pulls from more than 16 keyless channels and can scan any company careers page for embedded ATS feeds or JobPosting data.",
       "A universal router connects eight AI providers, including Gemini, Groq, DeepSeek and OpenRouter, and a Chrome extension brings it to the job board."
     ],
-    "note": "The interface is live. The FastAPI backend runs with Docker, so scanning and AI features need the full stack from the repository.",
+    "note": "The demo runs the full app, frontend and FastAPI backend. AI features use a built-in heuristic mode until a provider key is added, and demo data is temporary.",
     "sample": "Run locally\ncp .env.example .env\ndocker compose up --build"
   }
 ];
